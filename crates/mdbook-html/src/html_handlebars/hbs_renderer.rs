@@ -302,10 +302,7 @@ impl HtmlHandlebars {
         destination: &str,
         fragment_map: &BTreeMap<String, String>,
     ) -> Result<()> {
-        if let Some(parent) = original.parent() {
-            std::fs::create_dir_all(parent)
-                .with_context(|| format!("Unable to ensure \"{}\" exists", parent.display()))?;
-        }
+    
 
         let js_map = serde_json::to_string(fragment_map)?;
 
