@@ -176,9 +176,7 @@ impl MDBook {
     pub fn build(&self) -> Result<()> {
         info!("Book building has started");
 
-        for renderer in &self.renderers {
-            self.execute_build_process(&**renderer)?;
-        }
+    
 
         Ok(())
     }
