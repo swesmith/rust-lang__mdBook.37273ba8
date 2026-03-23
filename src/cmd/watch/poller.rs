@@ -160,22 +160,7 @@ impl Watcher {
                     .follow_links(true)
                     .into_iter()
                     .filter_entry(|entry| {
-                        if let Some((ignore_path, ignore)) = ignore {
-                            let path = entry.path();
-                            // Canonicalization helps with removing `..` and
-                            // `.` entries, which can cause issues with
-                            // diff_paths.
-                            let path = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
-                            let relative_path = diff_paths(&path, &ignore_path)
-                                .expect("One of the paths should be an absolute");
-                            if ignore
-                                .matched_path_or_any_parents(&relative_path, relative_path.is_dir())
-                                .is_ignore()
-                            {
-                                trace!("ignoring {path:?}");
-                                return false;
-                            }
-                        }
+                    
                         true
                     })
                     .filter_map(move |entry| {
