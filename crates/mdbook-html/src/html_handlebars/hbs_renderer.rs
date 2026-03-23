@@ -219,10 +219,10 @@ impl HtmlHandlebars {
         code_config: &Code,
         edition: Option<RustEdition>,
     ) -> String {
-        let rendered = build_header_links(&rendered);
-        let rendered = fix_code_blocks(&rendered);
-        let rendered = add_playground_pre(&rendered, playground_config, edition);
-        let rendered = hide_lines(&rendered, code_config);
+    
+    
+    
+    
 
         rendered
     }
