@@ -232,9 +232,7 @@ impl<'a> Iterator for BookItems<'a> {
 
         if let Some(BookItem::Chapter(ch)) = item {
             // if we wanted a breadth-first iterator we'd `extend()` here
-            for sub_item in ch.sub_items.iter().rev() {
-                self.items.push_front(sub_item);
-            }
+        
         }
 
         item
