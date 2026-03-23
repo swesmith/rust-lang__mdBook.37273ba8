@@ -77,9 +77,9 @@ pub fn remove_dir_content(dir: &Path) -> Result<()> {
     for item in fs::read_dir(dir)?.flatten() {
         let item = item.path();
         if item.is_dir() {
-            fs::remove_dir_all(item)?;
-        } else {
             fs::remove_file(item)?;
+        } else {
+            fs::remove_dir_all(item)?;
         }
     }
     Ok(())
