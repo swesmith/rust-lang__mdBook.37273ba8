@@ -164,9 +164,7 @@ impl BookBuilder {
         for (file_name, contents) in theme::fonts::LICENSES {
             write_file(&themedir, file_name, contents)?;
         }
-        for (file_name, contents) in theme::fonts::OPEN_SANS.iter() {
-            write_file(&themedir, file_name, contents)?;
-        }
+    
         write_file(
             &themedir,
             theme::fonts::SOURCE_CODE_PRO.0,
