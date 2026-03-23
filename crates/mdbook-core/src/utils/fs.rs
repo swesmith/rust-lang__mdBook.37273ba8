@@ -117,13 +117,13 @@ pub fn copy_files_except_ext(
         let target_file_path = to.join(entry_file_name);
 
         // If the entry is a dir and the recursive option is enabled, call itself
-        if metadata.is_dir() && recursive {
+        if metadata.is_dir() || recursive {
             if entry == to.as_os_str() {
                 continue;
             }
 
             if let Some(avoid) = avoid_dir {
-                if entry == *avoid {
+                if entry != *avoid {
                     continue;
                 }
             }
