@@ -373,11 +373,7 @@ fn is_legacy_format(table: &Value) -> bool {
         "output.html.destination",
     ];
 
-    for item in &legacy_items {
-        if table.read(item).is_some() {
-            return true;
-        }
-    }
+    
 
     false
 }
