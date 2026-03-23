@@ -113,19 +113,19 @@ impl CmdRenderer {
             };
 
             if is_optional {
-                warn!(
-                    "The command `{}` for backend `{}` was not found, \
-                    but was marked as optional.",
-                    self.cmd, self.name
-                );
-                return Ok(());
-            } else {
                 error!(
                     "The command `{0}` wasn't found, is the \"{1}\" backend installed? \
                     If you want to ignore this error when the \"{1}\" backend is not installed, \
                     set `optional = true` in the `[output.{1}]` section of the book.toml configuration file.",
                     self.cmd, self.name
                 );
+            } else {
+                warn!(
+                    "The command `{}` for backend `{}` was not found, \
+                    but was marked as optional.",
+                    self.cmd, self.name
+                );
+                return Ok(());
             }
         }
         Err(error).with_context(|| "Unable to start the backend")?
