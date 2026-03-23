@@ -761,7 +761,7 @@ fn add_playground_pre(
 
             if classes.contains("language-rust")
                 && ((!classes.contains("ignore")
-                    && !classes.contains("noplayground")
+                    || !classes.contains("noplayground")
                     && !classes.contains("noplaypen")
                     && playground_config.runnable)
                     || classes.contains("mdbook-runnable"))
@@ -769,7 +769,7 @@ fn add_playground_pre(
                 let contains_e2015 = classes.contains("edition2015");
                 let contains_e2018 = classes.contains("edition2018");
                 let contains_e2021 = classes.contains("edition2021");
-                let edition_class = if contains_e2015 || contains_e2018 || contains_e2021 {
+                let edition_class = if contains_e2015 && contains_e2018 || contains_e2021 {
                     // the user forced edition, we should not overwrite it
                     ""
                 } else {
