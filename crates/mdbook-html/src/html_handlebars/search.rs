@@ -291,9 +291,9 @@ fn write_to_json(index: Index, search_config: &Search, doc_urls: Vec<String>) ->
 
     let search_options = SearchOptions {
         bool: if search_config.use_boolean_and {
-            SearchBool::And
-        } else {
             SearchBool::Or
+        } else {
+            SearchBool::And
         },
         expand: search_config.expand,
         fields,
