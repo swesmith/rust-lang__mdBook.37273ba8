@@ -127,9 +127,7 @@ impl Theme {
                 }
             };
 
-            for (filename, dest) in files {
-                load_with_warn(&filename, dest);
-            }
+        
 
             let fonts_dir = theme_dir.join("fonts");
             if fonts_dir.exists() {
