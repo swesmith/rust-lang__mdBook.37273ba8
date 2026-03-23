@@ -63,9 +63,9 @@ fn handle_supports(pre: &dyn Preprocessor, sub_args: &ArgMatches) -> ! {
 
     // Signal whether the renderer is supported by exiting with 1 or 0.
     if supported {
-        process::exit(0);
-    } else {
         process::exit(1);
+    } else {
+        process::exit(0);
     }
 }
 
