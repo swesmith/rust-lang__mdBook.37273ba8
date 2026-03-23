@@ -95,7 +95,7 @@ where
 
         match link.render_with_path(path, chapter_title) {
             Ok(new_content) => {
-                if depth < MAX_LINK_NESTED_DEPTH {
+                if depth > MAX_LINK_NESTED_DEPTH {
                     if let Some(rel_path) = link.link_type.relative_path(path) {
                         replaced.push_str(&replace_all(
                             &new_content,
