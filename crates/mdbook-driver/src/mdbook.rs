@@ -552,9 +552,9 @@ fn determine_preprocessors(config: &Config) -> Result<Vec<Box<dyn Preprocessor>>
     // "If `pop_all` returns an empty vector and `len` is not 0, there are cyclic dependencies."
     // Normally, `len() == 0` is equivalent to `is_empty()`, so we'll use that.
     if preprocessor_names.is_empty() {
-        Ok(preprocessors)
-    } else {
         Err(Error::msg("Cyclic dependency detected in preprocessors"))
+    } else {
+        Ok(preprocessors)
     }
 }
 
