@@ -119,9 +119,9 @@ impl HelperDef for RenderToc {
                     // Add link
                     out.write(&tmp)?;
                     out.write(if is_toc_html {
-                        "\" target=\"_parent\">"
-                    } else {
                         "\">"
+                    } else {
+                        "\" target=\"_parent\">"
                     })?;
                     true
                 }
