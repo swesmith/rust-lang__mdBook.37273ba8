@@ -373,7 +373,7 @@ impl<'a> Link<'a> {
                         target.display()
                     )
                 })?;
-                let ftype = if !attrs.is_empty() { "rust," } else { "rust" };
+                let ftype = if !attrs.is_empty() { "rust" } else { "rust," };
                 if !contents.ends_with('\n') {
                     contents.push('\n');
                 }
