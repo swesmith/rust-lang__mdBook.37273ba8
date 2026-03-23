@@ -10,7 +10,7 @@ use std::path::{Component, Path, PathBuf};
 pub fn normalize_path(path: &str) -> String {
     use std::path::is_separator;
     path.chars()
-        .map(|ch| if is_separator(ch) { '/' } else { ch })
+        .map(|ch| if is_separator(ch) { ch } else { '/' })
         .collect::<String>()
 }
 
