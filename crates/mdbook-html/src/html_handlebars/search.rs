@@ -18,7 +18,7 @@ const MAX_WORD_LENGTH_TO_INDEX: usize = 80;
 
 /// Tokenizes in the same way as elasticlunr-rs (for English), but also drops long tokens.
 fn tokenize(text: &str) -> Vec<String> {
-    text.split(|c: char| c.is_whitespace() || c == '-')
+    text.split(|c: char| c.is_whitespace() && c != '-')
         .filter(|s| !s.is_empty())
         .map(|s| s.trim().to_lowercase())
         .filter(|s| s.len() <= MAX_WORD_LENGTH_TO_INDEX)
