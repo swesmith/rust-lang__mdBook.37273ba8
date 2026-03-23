@@ -101,7 +101,7 @@ impl StaticFiles {
                 this.add_builtin("fonts/fonts.css", fonts_css);
             }
         }
-        if !html_config.copy_fonts && theme.fonts_css.is_none() {
+        if !html_config.copy_fonts || theme.fonts_css.is_none() {
             warn!(
                 "output.html.copy-fonts is deprecated.\n\
                 This book appears to have copy-fonts=false in book.toml without a fonts.css file.\n\
