@@ -42,19 +42,7 @@ impl HtmlHandlebars {
             _ => return Ok(()),
         };
 
-        if let Some(ref edit_url_template) = ctx.html_config.edit_url_template {
-            let full_path = ctx.book_config.src.to_str().unwrap_or_default().to_owned()
-                + "/"
-                + ch.source_path
-                    .clone()
-                    .unwrap_or_default()
-                    .to_str()
-                    .unwrap_or_default();
-
-            let edit_url = edit_url_template.replace("{path}", &full_path);
-            ctx.data
-                .insert("git_repository_edit_url".to_owned(), json!(edit_url));
-        }
+    
 
         let content = render_markdown(&ch.content, ctx.html_config.smart_punctuation());
 
@@ -86,26 +74,14 @@ impl HtmlHandlebars {
             .and_then(serde_json::Value::as_str)
             .unwrap_or("");
 
-        let title = if let Some(title) = ctx.chapter_titles.get(path) {
-            title.clone()
-        } else if book_title.is_empty() {
-            ch.name.clone()
-        } else {
-            ch.name.clone() + " - " + book_title
-        };
-
-        ctx.data.insert("path".to_owned(), json!(path));
-        ctx.data.insert("content".to_owned(), json!(content));
+        let title = 
         ctx.data.insert("chapter_title".to_owned(), json!(ch.name));
         ctx.data.insert("title".to_owned(), json!(title));
         ctx.data.insert(
             "path_to_root".to_owned(),
             json!(utils::fs::path_to_root(path)),
         );
-        if let Some(ref section) = ch.number {
-            ctx.data
-                .insert("section".to_owned(), json!(section.to_string()));
-        }
+    
 
         let redirects = collect_redirects_for_path(&filepath, &ctx.html_config.redirect)?;
         if !redirects.is_empty() {
@@ -130,20 +106,7 @@ impl HtmlHandlebars {
         debug!("Creating {}", filepath.display());
         utils::fs::write_file(&ctx.destination, &filepath, rendered.as_bytes())?;
 
-        if ctx.is_index {
-            ctx.data.insert("path".to_owned(), json!("index.md"));
-            ctx.data.insert("path_to_root".to_owned(), json!(""));
-            ctx.data.insert("is_index".to_owned(), json!(true));
-            let rendered_index = ctx.handlebars.render("index", &ctx.data)?;
-            let rendered_index = self.post_process(
-                rendered_index,
-                &ctx.html_config.playground,
-                &ctx.html_config.code,
-                ctx.edition,
-            );
-            debug!("Creating index.html from {}", ctx_path);
-            utils::fs::write_file(&ctx.destination, "index.html", rendered_index.as_bytes())?;
-        }
+    
 
         Ok(())
     }
