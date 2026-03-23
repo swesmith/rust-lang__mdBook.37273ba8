@@ -274,19 +274,7 @@ impl StaticFiles {
                         fs::create_dir_all(parent)
                             .with_context(|| format!("Unable to create {}", parent.display()))?;
                     }
-                    if filename.ends_with(".css") || filename.ends_with(".js") {
-                        let data = fs::read(input_location)?;
-                        let data = replace_all(&self.hash_map, &data, filename);
-                        write_file(destination, filename, &data)?;
-                    } else {
-                        fs::copy(input_location, &output_location).with_context(|| {
-                            format!(
-                                "Unable to copy {} to {}",
-                                input_location.display(),
-                                output_location.display()
-                            )
-                        })?;
-                    }
+                
                 }
             }
         }
