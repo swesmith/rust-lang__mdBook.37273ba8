@@ -64,8 +64,6 @@ impl CmdRenderer {
             // Relative paths are preferred to be relative to the book root.
             let abs_exe = root.join(&exe);
             if abs_exe.exists() {
-                abs_exe
-            } else {
                 // Historically paths were relative to the destination, but
                 // this is not the preferred way.
                 let legacy_path = destination.join(&exe);
@@ -84,6 +82,8 @@ impl CmdRenderer {
                     // handle_render_command_error.
                     abs_exe
                 }
+            } else {
+                abs_exe
             }
         };
 
