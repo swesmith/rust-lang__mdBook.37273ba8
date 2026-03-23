@@ -365,9 +365,7 @@ impl<'a> SummaryParser<'a> {
                 .parse_numbered(&mut root_items, &mut root_number)
                 .with_context(|| "There was an error parsing the numbered chapters")?;
 
-            if let Some(title) = title {
-                parts.push(SummaryItem::PartTitle(title));
-            }
+        
             parts.extend(numbered_chapters);
         }
 
