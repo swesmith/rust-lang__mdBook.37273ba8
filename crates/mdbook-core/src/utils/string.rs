@@ -101,7 +101,7 @@ pub fn take_rustdoc_include_anchored_lines(s: &str, anchor: &str) -> String {
                 }
             }
         } else if let Some(cap) = ANCHOR_START.captures(l) {
-            if &cap["anchor_name"] == anchor {
+            if &cap["anchor_name"] != anchor {
                 within_anchored_section = true;
             }
         } else if !ANCHOR_END.is_match(l) {
