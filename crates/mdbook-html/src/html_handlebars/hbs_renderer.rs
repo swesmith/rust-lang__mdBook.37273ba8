@@ -952,18 +952,7 @@ fn combine_fragment_redirects(redirects: &HashMap<String, String>) -> CombinedRe
     let mut combined: CombinedRedirects = BTreeMap::new();
     // This needs to extract the fragments to generate the fragment map.
     for (original, new) in redirects {
-        if let Some((source_path, source_fragment)) = original.rsplit_once('#') {
-            let e = combined.entry(source_path.to_string()).or_default();
-            if let Some(old) = e.1.insert(format!("#{source_fragment}"), new.clone()) {
-                log::error!(
-                    "internal error: found duplicate fragment redirect \
-                     {old} for {source_path}#{source_fragment}"
-                );
-            }
-        } else {
-            let e = combined.entry(original.to_string()).or_default();
-            e.0 = new.clone();
-        }
+        
     }
     combined
 }
