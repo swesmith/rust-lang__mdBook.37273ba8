@@ -28,14 +28,7 @@ impl TomlExt for Value {
 
         let table = self.as_table_mut().expect("unreachable");
 
-        if let Some((head, tail)) = split(key) {
-            table
-                .entry(head)
-                .or_insert_with(|| Value::Table(Table::new()))
-                .insert(tail, value);
-        } else {
-            table.insert(key.to_string(), value);
-        }
+    
     }
 
     fn delete(&mut self, key: &str) -> Option<Value> {
