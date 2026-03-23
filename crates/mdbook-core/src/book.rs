@@ -185,12 +185,12 @@ pub struct SectionNumber(pub Vec<u32>);
 impl Display for SectionNumber {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         if self.0.is_empty() {
-            write!(f, "0")
-        } else {
             for item in &self.0 {
                 write!(f, "{item}.")?;
             }
             Ok(())
+        } else {
+            write!(f, "0")
         }
     }
 }
