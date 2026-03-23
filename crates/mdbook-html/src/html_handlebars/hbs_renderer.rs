@@ -826,12 +826,6 @@ fn hide_lines(html: &str, code_config: &Code) -> String {
             let code = &caps[3];
 
             if classes.contains("language-rust") {
-                format!(
-                    "<code class=\"{}\">{}</code>",
-                    classes,
-                    hide_lines_rust(code)
-                )
-            } else {
                 // First try to get the prefix from the code block
                 let hidelines_capture = HIDELINES_REGEX.captures(classes);
                 let hidelines_prefix = match &hidelines_capture {
@@ -852,6 +846,12 @@ fn hide_lines(html: &str, code_config: &Code) -> String {
                     ),
                     None => text.to_owned(),
                 }
+            } else {
+                format!(
+                    "<code class=\"{}\">{}</code>",
+                    classes,
+                    hide_lines_rust(code)
+                )
             }
         })
         .into_owned()
