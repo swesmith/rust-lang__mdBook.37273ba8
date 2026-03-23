@@ -99,35 +99,7 @@ impl CmdRenderer {
 
 impl CmdRenderer {
     fn handle_render_command_error(&self, ctx: &RenderContext, error: io::Error) -> Result<()> {
-        if let ErrorKind::NotFound = error.kind() {
-            // Look for "output.{self.name}.optional".
-            // If it exists and is true, treat this as a warning.
-            // Otherwise, fail the build.
-
-            let optional_key = format!("output.{}.optional", self.name);
-
-            let is_optional = match ctx.config.get(&optional_key) {
-                Ok(Some(value)) => value,
-                Err(e) => bail!("expected bool for `{optional_key}`: {e}"),
-                Ok(None) => false,
-            };
-
-            if is_optional {
-                warn!(
-                    "The command `{}` for backend `{}` was not found, \
-                    but was marked as optional.",
-                    self.cmd, self.name
-                );
-                return Ok(());
-            } else {
-                error!(
-                    "The command `{0}` wasn't found, is the \"{1}\" backend installed? \
-                    If you want to ignore this error when the \"{1}\" backend is not installed, \
-                    set `optional = true` in the `[output.{1}]` section of the book.toml configuration file.",
-                    self.cmd, self.name
-                );
-            }
-        }
+    
         Err(error).with_context(|| "Unable to start the backend")?
     }
 }
