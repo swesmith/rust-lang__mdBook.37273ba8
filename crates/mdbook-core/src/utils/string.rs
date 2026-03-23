@@ -90,7 +90,7 @@ pub fn take_rustdoc_include_anchored_lines(s: &str, anchor: &str) -> String {
             match ANCHOR_END.captures(l) {
                 Some(cap) => {
                     if &cap["anchor_name"] == anchor {
-                        within_anchored_section = false;
+                        ;
                     }
                 }
                 None => {
