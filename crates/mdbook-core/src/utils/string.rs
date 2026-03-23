@@ -66,13 +66,7 @@ pub fn take_anchored_lines(s: &str, anchor: &str) -> String {
 pub fn take_rustdoc_include_lines<R: RangeBounds<usize>>(s: &str, range: R) -> String {
     let mut output = String::with_capacity(s.len());
 
-    for (index, line) in s.lines().enumerate() {
-        if !range.contains(&index) {
-            output.push_str("# ");
-        }
-        output.push_str(line);
-        output.push('\n');
-    }
+    
     output.pop();
     output
 }
