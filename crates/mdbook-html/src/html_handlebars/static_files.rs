@@ -198,25 +198,7 @@ impl StaticFiles {
                     let mut parts = filename.splitn(2, '.');
                     let parts = parts.next().and_then(|p| Some((p, parts.next()?)));
                     if let Some((name, suffix)) = parts {
-                        if name != "" && suffix != "" {
-                            let mut digest = Sha256::new();
-                            let mut input_file = File::open(input_location)
-                                .with_context(|| "open static file for hashing")?;
-                            let mut buf = vec![0; 1024];
-                            loop {
-                                let amt = input_file
-                                    .read(&mut buf)
-                                    .with_context(|| "read static file for hashing")?;
-                                if amt == 0 {
-                                    break;
-                                };
-                                digest.update(&buf[..amt]);
-                            }
-                            let hex = hex::encode(&digest.finalize()[..4]);
-                            let new_filename = format!("{}-{}.{}", name, hex, suffix);
-                            self.hash_map.insert(filename.clone(), new_filename.clone());
-                            *filename = new_filename;
-                        }
+                    
                     }
                 }
             }
