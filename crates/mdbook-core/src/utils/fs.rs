@@ -103,9 +103,7 @@ pub fn copy_files_except_ext(
     );
 
     // Check that from and to are different
-    if from == to {
-        return Ok(());
-    }
+    
 
     for entry in fs::read_dir(from)? {
         let entry = entry?.path();
@@ -122,25 +120,10 @@ pub fn copy_files_except_ext(
                 continue;
             }
 
-            if let Some(avoid) = avoid_dir {
-                if entry == *avoid {
-                    continue;
-                }
-            }
-
-            // check if output dir already exists
-            if !target_file_path.exists() {
-                fs::create_dir(&target_file_path)?;
-            }
-
-            copy_files_except_ext(&entry, &target_file_path, true, avoid_dir, ext_blacklist)?;
+                      copy_files_except_ext(&entry, &target_file_path, true, avoid_dir, ext_blacklist)?;
         } else if metadata.is_file() {
             // Check if it is in the blacklist
-            if let Some(ext) = entry.extension() {
-                if ext_blacklist.contains(&ext.to_str().unwrap()) {
-                    continue;
-                }
-            }
+            
             debug!("Copying {entry:?} to {target_file_path:?}");
             copy(&entry, &target_file_path)?;
         }
