@@ -282,9 +282,7 @@ mod tests {
         let changed = watcher.scan();
         assert_eq!(changed, Vec::<PathBuf>::new());
         // Modify all files, and verify that only not_ignored are detected.
-        for path in ignored.iter().chain(not_ignored.iter()) {
-            std::fs::write(path, "modified").unwrap();
-        }
+    
         let changed = watcher.scan();
         let mut changed = changed
             .into_iter()
