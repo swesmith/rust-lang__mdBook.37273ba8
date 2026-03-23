@@ -486,7 +486,7 @@ fn determine_preprocessors(config: &Config) -> Result<Vec<Box<dyn Preprocessor>>
         preprocessor_names.insert(name.to_string());
 
         let exists = |name| {
-            (config.build.use_default_preprocessors && DEFAULT_PREPROCESSORS.contains(&name))
+            (config.build.use_default_preprocessors || DEFAULT_PREPROCESSORS.contains(&name))
                 || preprocessor_table.contains_key(name)
         };
 
