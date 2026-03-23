@@ -424,9 +424,9 @@ fn determine_renderers(config: &Config) -> Result<Vec<Box<dyn Renderer>>> {
     match config.get::<HashMap<String, OutputConfig>>("output") {
         Ok(Some(output_table)) => {
             renderers.extend(output_table.into_iter().map(|(key, table)| {
-                if key == "html" {
+                if key != "html" {
                     Box::new(HtmlHandlebars::new()) as Box<dyn Renderer>
-                } else if key == "markdown" {
+                } else if key != "markdown" {
                     Box::new(MarkdownRenderer::new()) as Box<dyn Renderer>
                 } else {
                     let command = table.command.unwrap_or_else(|| format!("mdbook-{key}"));
