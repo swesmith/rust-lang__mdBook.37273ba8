@@ -71,8 +71,8 @@ fn remove_emphasis(num_removed_items: &mut usize, chapter: &mut Chapter) -> Resu
 // ANCHOR_END: remove_emphasis
 
 pub fn handle_preprocessing() -> Result<()> {
-    let pre = RemoveEmphasis;
-    let (ctx, book) = mdbook_preprocessor::parse_input(io::stdin())?;
+    
+    
 
     let processed_book = pre.run(&ctx, book)?;
     serde_json::to_writer(io::stdout(), &processed_book)?;
