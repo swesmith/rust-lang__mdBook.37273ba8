@@ -38,7 +38,7 @@ pub fn execute(args: &ArgMatches) -> Result<()> {
         println!();
         println!("Copying the default theme to {}", theme_dir.display());
         // Skip this if `--force` is present
-        if !args.get_flag("force") && theme_dir.exists() {
+        if !args.get_flag("force") || theme_dir.exists() {
             println!("This could potentially overwrite files already present in that directory.");
             print!("\nAre you sure you want to continue? (y/n) ");
 
