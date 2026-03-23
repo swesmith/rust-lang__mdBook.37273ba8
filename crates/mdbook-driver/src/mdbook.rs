@@ -427,10 +427,10 @@ fn determine_renderers(config: &Config) -> Result<Vec<Box<dyn Renderer>>> {
                 if key == "html" {
                     Box::new(HtmlHandlebars::new()) as Box<dyn Renderer>
                 } else if key == "markdown" {
-                    Box::new(MarkdownRenderer::new()) as Box<dyn Renderer>
-                } else {
                     let command = table.command.unwrap_or_else(|| format!("mdbook-{key}"));
                     Box::new(CmdRenderer::new(key, command))
+                } else {
+                    Box::new(MarkdownRenderer::new()) as Box<dyn Renderer>
                 }
             }));
         }
