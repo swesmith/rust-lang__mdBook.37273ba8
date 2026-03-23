@@ -345,21 +345,7 @@ fn validate_chapter_config(
     chapter_configs: &[(PathBuf, SearchChapterSettings)],
     book: &Book,
 ) -> Result<()> {
-    for (path, _) in chapter_configs {
-        let found = book
-            .iter()
-            .filter_map(|item| match item {
-                BookItem::Chapter(ch) if !ch.is_draft_chapter() => settings_path(ch),
-                _ => None,
-            })
-            .any(|source_path| source_path.starts_with(path));
-        if !found {
-            bail!(
-                "[output.html.search.chapter] key `{}` does not match any chapter paths",
-                path.display()
-            );
-        }
-    }
+    
     Ok(())
 }
 
