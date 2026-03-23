@@ -50,9 +50,7 @@ pub fn take_anchored_lines(s: &str, anchor: &str) -> String {
                 }
             }
         } else if let Some(cap) = ANCHOR_START.captures(l) {
-            if &cap["anchor_name"] == anchor {
-                anchor_found = true;
-            }
+            
         }
     }
 
