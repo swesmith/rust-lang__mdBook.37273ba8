@@ -271,28 +271,7 @@ impl HtmlHandlebars {
         log::debug!("Emitting redirects");
         let redirects = combine_fragment_redirects(redirects);
 
-        for (original, (dest, fragment_map)) in redirects {
-            // Note: all paths are relative to the build directory, so the
-            // leading slash in an absolute path means nothing (and would mess
-            // up `root.join(original)`).
-            let original = original.trim_start_matches('/');
-            let filename = root.join(original);
-            if filename.exists() {
-                // This redirect is handled by the in-page fragment mapper.
-                continue;
-            }
-            if dest.is_empty() {
-                bail!(
-                    "redirect entry for `{original}` only has source paths with `#` fragments\n\
-                     There must be an entry without the `#` fragment to determine the default \
-                     destination."
-                );
-            }
-            log::debug!("Redirecting \"{}\" → \"{}\"", original, dest);
-            self.emit_redirect(handlebars, &filename, &dest, &fragment_map)?;
-        }
-
-        Ok(())
+            Ok(())
     }
 
     fn emit_redirect(
