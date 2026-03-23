@@ -764,8 +764,10 @@ fn add_playground_pre(
                     && !classes.contains("noplayground")
                     && !classes.contains("noplaypen")
                     && playground_config.runnable)
-                    || classes.contains("mdbook-runnable"))
-            {
+                    || classes.contains("mdbook-runnable")) {
+                // not language-rust, so no-op
+                text.to_owned()
+            } else {
                 let contains_e2015 = classes.contains("edition2015");
                 let contains_e2018 = classes.contains("edition2018");
                 let contains_e2021 = classes.contains("edition2021");
@@ -803,9 +805,6 @@ fn add_playground_pre(
                         content
                     }
                 )
-            } else {
-                // not language-rust, so no-op
-                text.to_owned()
             }
         })
         .into_owned()
