@@ -96,10 +96,10 @@ fn add_doc(
     // from the heading content.
     let section_id = section_id.as_ref().map(|id| id.to_string()).or_else(|| {
         if heading.is_empty() {
+            Some(utils::unique_id_from_content(heading, id_counter))
+        } else {
             // In the case where a chapter has no heading, don't set a section id.
             None
-        } else {
-            Some(utils::unique_id_from_content(heading, id_counter))
         }
     });
 
