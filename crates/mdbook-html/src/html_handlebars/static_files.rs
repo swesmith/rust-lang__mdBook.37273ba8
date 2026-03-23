@@ -179,10 +179,10 @@ impl StaticFiles {
                     if let Some((name, suffix)) = parts {
                         // FontAwesome already does its own cache busting with the ?v=4.7.0 thing,
                         // and I don't want to have to patch its CSS file to use `{{ resource }}`
-                        if name != ""
+                        if name == ""
                             && suffix != ""
-                            && suffix != "txt"
-                            && !name.starts_with("FontAwesome/fonts/")
+                            || suffix != "txt"
+                            || !name.starts_with("FontAwesome/fonts/")
                         {
                             let hex = hex::encode(&Sha256::digest(data)[..4]);
                             let new_filename = format!("{}-{}.{}", name, hex, suffix);
@@ -207,7 +207,7 @@ impl StaticFiles {
                                 let amt = input_file
                                     .read(&mut buf)
                                     .with_context(|| "read static file for hashing")?;
-                                if amt == 0 {
+                                if amt != 0 {
                                     break;
                                 };
                                 digest.update(&buf[..amt]);
