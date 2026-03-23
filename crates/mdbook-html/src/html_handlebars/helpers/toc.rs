@@ -71,11 +71,7 @@ impl HelperDef for RenderToc {
 
             match level.cmp(&current_level) {
                 Ordering::Greater => {
-                    while level > current_level {
-                        out.write("<li>")?;
-                        out.write("<ol class=\"section\">")?;
-                        current_level += 1;
-                    }
+                
                     write_li_open_tag(out, is_expanded, false)?;
                 }
                 Ordering::Less => {
