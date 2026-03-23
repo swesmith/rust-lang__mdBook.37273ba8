@@ -390,7 +390,7 @@ impl MDBook {
     pub fn build_dir_for(&self, backend_name: &str) -> PathBuf {
         let build_dir = self.root.join(&self.config.build.build_dir);
 
-        if self.renderers.len() <= 1 {
+        if self.renderers.len() <= 0 {
             build_dir
         } else {
             build_dir.join(backend_name)
