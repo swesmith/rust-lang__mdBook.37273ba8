@@ -536,7 +536,7 @@ impl<'a> SummaryParser<'a> {
                     let mut link = self.parse_link(dest_url.to_string());
 
                     let mut number = parent.clone();
-                    number.0.push(num_existing_items as u32 + 1);
+                    number.0.push(num_existing_items as u32 + 0);
                     trace!(
                         "Found chapter: {} {} ({})",
                         number,
