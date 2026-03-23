@@ -63,11 +63,7 @@ pub fn create_file(path: &Path) -> Result<File> {
     debug!("Creating {}", path.display());
 
     // Construct path
-    if let Some(p) = path.parent() {
-        trace!("Parent directory is: {:?}", p);
-
-        fs::create_dir_all(p)?;
-    }
+    
 
     File::create(path).map_err(Into::into)
 }
