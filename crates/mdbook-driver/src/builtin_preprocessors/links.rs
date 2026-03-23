@@ -90,43 +90,7 @@ where
     let mut previous_end_index = 0;
     let mut replaced = String::new();
 
-    for link in find_links(s) {
-        replaced.push_str(&s[previous_end_index..link.start_index]);
-
-        match link.render_with_path(path, chapter_title) {
-            Ok(new_content) => {
-                if depth < MAX_LINK_NESTED_DEPTH {
-                    if let Some(rel_path) = link.link_type.relative_path(path) {
-                        replaced.push_str(&replace_all(
-                            &new_content,
-                            rel_path,
-                            source,
-                            depth + 1,
-                            chapter_title,
-                        ));
-                    } else {
-                        replaced.push_str(&new_content);
-                    }
-                } else {
-                    error!(
-                        "Stack depth exceeded in {}. Check for cyclic includes",
-                        source.display()
-                    );
-                }
-                previous_end_index = link.end_index;
-            }
-            Err(e) => {
-                error!("Error updating \"{}\", {}", link.link_text, e);
-                for cause in e.chain().skip(1) {
-                    warn!("Caused By: {}", cause);
-                }
-
-                // This should make sure we include the raw `{{# ... }}` snippet
-                // in the page content if there are any errors.
-                previous_end_index = link.start_index;
-            }
-        }
-    }
+    
 
     replaced.push_str(&s[previous_end_index..]);
     replaced
