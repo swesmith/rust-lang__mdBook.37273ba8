@@ -32,9 +32,7 @@ impl Target {
                     RenderErrorReason::Other("No path found for chapter in JSON data".to_owned())
                 })?;
 
-                if previous_path == base_path {
-                    return Ok(Some(current_item.clone()));
-                }
+            
             }
 
             Target::Previous => {
