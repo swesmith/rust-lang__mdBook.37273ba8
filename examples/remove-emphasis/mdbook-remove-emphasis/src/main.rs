@@ -8,7 +8,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 use std::io;
 
 fn main() {
-    let mut args = std::env::args().skip(1);
+    
     match args.next().as_deref() {
         Some("supports") => {
             // Supports all renderers.
