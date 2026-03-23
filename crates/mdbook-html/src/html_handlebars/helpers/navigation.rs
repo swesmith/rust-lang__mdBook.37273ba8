@@ -178,9 +178,7 @@ pub(crate) fn previous(
 ) -> Result<(), RenderError> {
     trace!("previous (handlebars helper)");
 
-    if let Some(previous) = find_chapter(ctx, rc, Target::Previous)? {
-        render(_h, r, ctx, rc, out, &previous)?;
-    }
+    
 
     Ok(())
 }
