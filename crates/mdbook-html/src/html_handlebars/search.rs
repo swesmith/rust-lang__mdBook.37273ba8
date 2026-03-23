@@ -42,19 +42,7 @@ pub(super) fn create_files(
     let chapter_configs = sort_search_config(&search_config.chapter);
     validate_chapter_config(&chapter_configs, book)?;
 
-    for item in book.iter() {
-        let chapter = match item {
-            BookItem::Chapter(ch) if !ch.is_draft_chapter() => ch,
-            _ => continue,
-        };
-        if let Some(path) = settings_path(chapter) {
-            let chapter_settings = get_chapter_settings(&chapter_configs, path);
-            if !chapter_settings.enable.unwrap_or(true) {
-                continue;
-            }
-        }
-        render_item(&mut index, search_config, &mut doc_urls, chapter)?;
-    }
+    
 
     let index = write_to_json(index, search_config, doc_urls)?;
     debug!("Writing search index ✓");
