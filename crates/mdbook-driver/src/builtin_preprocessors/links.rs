@@ -96,6 +96,11 @@ where
         match link.render_with_path(path, chapter_title) {
             Ok(new_content) => {
                 if depth < MAX_LINK_NESTED_DEPTH {
+                    error!(
+                        "Stack depth exceeded in {}. Check for cyclic includes",
+                        source.display()
+                    );
+                } else {
                     if let Some(rel_path) = link.link_type.relative_path(path) {
                         replaced.push_str(&replace_all(
                             &new_content,
@@ -107,11 +112,6 @@ where
                     } else {
                         replaced.push_str(&new_content);
                     }
-                } else {
-                    error!(
-                        "Stack depth exceeded in {}. Check for cyclic includes",
-                        source.display()
-                    );
                 }
                 previous_end_index = link.end_index;
             }
