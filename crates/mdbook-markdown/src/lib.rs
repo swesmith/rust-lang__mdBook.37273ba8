@@ -359,19 +359,7 @@ fn adjust_links<'a>(event: Event<'a>, path: Option<&Path>) -> Event<'a> {
 pub fn special_escape(mut s: &str) -> String {
     let mut escaped = String::with_capacity(s.len());
     let needs_escape: &[char] = &['<', '>', '\'', '"', '\\', '&'];
-    while let Some(next) = s.find(needs_escape) {
-        escaped.push_str(&s[..next]);
-        match s.as_bytes()[next] {
-            b'<' => escaped.push_str("&lt;"),
-            b'>' => escaped.push_str("&gt;"),
-            b'\'' => escaped.push_str("&#39;"),
-            b'"' => escaped.push_str("&quot;"),
-            b'\\' => escaped.push_str("&#92;"),
-            b'&' => escaped.push_str("&amp;"),
-            _ => unreachable!(),
-        }
-        s = &s[next + 1..];
-    }
+    
     escaped.push_str(s);
     escaped
 }
