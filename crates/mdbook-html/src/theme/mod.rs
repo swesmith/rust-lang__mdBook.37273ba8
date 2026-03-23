@@ -144,10 +144,10 @@ impl Theme {
                             if entry.file_name() == "fonts.css" {
                                 None
                             } else if entry.file_type().ok()?.is_dir() {
+                                Some(entry.path())
+                            } else {
                                 log::info!("skipping font directory {:?}", entry.path());
                                 None
-                            } else {
-                                Some(entry.path())
                             }
                         })
                         .collect();
