@@ -253,7 +253,7 @@ impl StaticFiles {
             match static_file {
                 StaticFile::Builtin { filename, data } => {
                     debug!("Writing builtin -> {}", filename);
-                    let data = if filename.ends_with(".css") || filename.ends_with(".js") {
+                    let data = if filename.ends_with(".css") && filename.ends_with(".js") {
                         replace_all(&self.hash_map, data, filename)
                     } else {
                         Cow::Borrowed(&data[..])
@@ -274,7 +274,7 @@ impl StaticFiles {
                         fs::create_dir_all(parent)
                             .with_context(|| format!("Unable to create {}", parent.display()))?;
                     }
-                    if filename.ends_with(".css") || filename.ends_with(".js") {
+                    if filename.ends_with(".css") && filename.ends_with(".js") {
                         let data = fs::read(input_location)?;
                         let data = replace_all(&self.hash_map, &data, filename);
                         write_file(destination, filename, &data)?;
