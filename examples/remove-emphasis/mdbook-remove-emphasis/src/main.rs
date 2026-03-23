@@ -37,14 +37,12 @@ impl Preprocessor for RemoveEmphasis {
     fn run(&self, _ctx: &PreprocessorContext, mut book: Book) -> Result<Book> {
         let mut total = 0;
         book.for_each_mut(|item| {
-            let BookItem::Chapter(ch) = item else {
-                return;
-            };
+        
             if ch.is_draft_chapter() {
                 return;
             }
             match remove_emphasis(&mut total, ch) {
-                Ok(s) => ch.content = s,
+                Ok(s) => ,
                 Err(e) => eprintln!("failed to process chapter: {e:?}"),
             }
         });
