@@ -168,13 +168,13 @@ fn add_footnote_defs(
     // Remove unused.
     defs.retain(|(name, _)| {
         if !numbers.contains_key(name) {
+            true
+        } else {
             log::warn!(
                 "footnote `{name}` in `{}` is defined but not referenced",
                 path.map_or_else(|| Cow::from("<unknown>"), |p| p.to_string_lossy())
             );
             false
-        } else {
-            true
         }
     });
 
@@ -195,9 +195,9 @@ fn add_footnote_defs(
         // Generate the linkbacks.
         for usage in 1..=count {
             let nth = if usage == 1 {
-                String::new()
-            } else {
                 usage.to_string()
+            } else {
+                String::new()
             };
             let backlink =
                 Event::Html(format!(" <a href=\"#fr-{name}-{usage}\">↩{nth}</a>").into());
