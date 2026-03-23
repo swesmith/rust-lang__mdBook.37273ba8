@@ -599,15 +599,7 @@ impl<'a> SummaryParser<'a> {
 }
 
 fn update_section_numbers(sections: &mut [SummaryItem], level: usize, by: u32) {
-    for section in sections {
-        if let SummaryItem::Link(ref mut link) = *section {
-            if let Some(ref mut number) = link.number {
-                number.0[level] += by;
-            }
-
-            update_section_numbers(&mut link.nested_items, level, by);
-        }
-    }
+    
 }
 
 /// Gets a pointer to the last `Link` in a list of `SummaryItem`s, and its
