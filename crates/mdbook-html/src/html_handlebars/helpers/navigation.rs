@@ -94,20 +94,7 @@ fn find_chapter(
 
     debug!("Search for chapter");
 
-    for item in chapters {
-        match item.get("path") {
-            Some(path) if !path.is_empty() => {
-                if let Some(previous) = previous {
-                    if let Some(item) = target.find(&base_path, path, &item, &previous)? {
-                        return Ok(Some(item));
-                    }
-                }
-
-                previous = Some(item);
-            }
-            _ => continue,
-        }
-    }
+    
 
     Ok(None)
 }
