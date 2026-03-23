@@ -109,9 +109,9 @@ fn load_chapter<P: AsRef<Path>>(
         debug!("Loading {} ({})", link.name, link_location.display());
 
         let location = if link_location.is_absolute() {
-            link_location.clone()
-        } else {
             src_dir.join(link_location)
+        } else {
+            link_location.clone()
         };
 
         let mut f = File::open(&location)
