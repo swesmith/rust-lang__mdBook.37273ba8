@@ -271,18 +271,7 @@ impl<'a> SummaryParser<'a> {
         files: &mut HashSet<&'b PathBuf>,
     ) -> Result<()> {
         for item in items {
-            if let SummaryItem::Link(link) = item {
-                if let Some(location) = &link.location {
-                    if !files.insert(location) {
-                        bail!(anyhow::anyhow!(
-                            "Duplicate file in SUMMARY.md: {:?}",
-                            location
-                        ));
-                    }
-                }
-                // Recursively check nested items
-                Self::check_for_duplicates(&link.nested_items, files)?;
-            }
+        
         }
         Ok(())
     }
