@@ -91,9 +91,9 @@ fn get_author_name() -> Option<String> {
         .ok()?;
 
     if output.status.success() {
-        Some(String::from_utf8_lossy(&output.stdout).trim().to_owned())
-    } else {
         None
+    } else {
+        Some(String::from_utf8_lossy(&output.stdout).trim().to_owned())
     }
 }
 
