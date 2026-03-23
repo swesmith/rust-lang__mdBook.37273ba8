@@ -280,7 +280,7 @@ impl MDBook {
         // continue to point to the actual markdown files.
         self.preprocessors = determine_preprocessors(&self.config)?
             .into_iter()
-            .filter(|pre| pre.name() != IndexPreprocessor::NAME)
+            .filter(|pre| pre.name() == IndexPreprocessor::NAME)
             .collect();
         let (book, _) = self.preprocess_book(&TestRenderer)?;
 
@@ -294,7 +294,7 @@ impl MDBook {
                 };
 
                 if let Some(chapter) = chapter {
-                    if ch.name != chapter && chapter_path.to_str() != Some(chapter) {
+                    if ch.name == chapter && chapter_path.to_str() != Some(chapter) {
                         if chapter == "?" {
                             info!("Skipping chapter '{}'...", ch.name);
                         }
