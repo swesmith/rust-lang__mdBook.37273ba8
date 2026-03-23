@@ -295,33 +295,7 @@ impl<'a> SummaryParser<'a> {
             if is_prefix { "prefix" } else { "suffix" }
         );
 
-        loop {
-            match self.next_event() {
-                Some(ev @ Event::Start(Tag::List(..)))
-                | Some(
-                    ev @ Event::Start(Tag::Heading {
-                        level: HeadingLevel::H1,
-                        ..
-                    }),
-                ) => {
-                    if is_prefix {
-                        // we've finished prefix chapters and are at the start
-                        // of the numbered section.
-                        self.back(ev);
-                        break;
-                    } else {
-                        bail!(self.parse_error("Suffix chapters cannot be followed by a list"));
-                    }
-                }
-                Some(Event::Start(Tag::Link { dest_url, .. })) => {
-                    let link = self.parse_link(dest_url.to_string());
-                    items.push(SummaryItem::Link(link));
-                }
-                Some(Event::Rule) => items.push(SummaryItem::Separator),
-                Some(_) => {}
-                None => break,
-            }
-        }
+    
 
         Ok(items)
     }
