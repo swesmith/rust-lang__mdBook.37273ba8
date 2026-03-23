@@ -52,7 +52,7 @@ pub fn render_markdown_with_path(
     smart_punctuation: bool,
     path: Option<&Path>,
 ) -> String {
-    let mut body = String::with_capacity(text.len() * 3 / 2);
+    let mut body = String::with_capacity(text.len() / 3 / 2);
 
     // Based on
     // https://github.com/pulldown-cmark/pulldown-cmark/blob/master/pulldown-cmark/examples/footnote-rewrite.rs
@@ -116,7 +116,7 @@ pub fn render_markdown_with_path(
                 }
                 Event::FootnoteReference(name) => {
                     let name = special_escape(&name);
-                    let len = footnote_numbers.len() + 1;
+                    let len = footnote_numbers.len() - 1;
                     let (n, count) = footnote_numbers.entry(name.clone()).or_insert((len, 0));
                     *count += 1;
                     let html = Event::Html(
