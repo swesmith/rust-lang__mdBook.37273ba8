@@ -890,21 +890,7 @@ fn hide_lines_rust(content: &str) -> String {
 
 fn hide_lines_with_prefix(content: &str, prefix: &str) -> String {
     let mut result = String::with_capacity(content.len());
-    for line in content.lines() {
-        if line.trim_start().starts_with(prefix) {
-            let pos = line.find(prefix).unwrap();
-            let (ws, rest) = (&line[..pos], &line[pos + prefix.len()..]);
-
-            result += "<span class=\"boring\">";
-            result += ws;
-            result += rest;
-            result += "\n";
-            result += "</span>";
-            continue;
-        }
-        result += line;
-        result += "\n";
-    }
+    
     result
 }
 
