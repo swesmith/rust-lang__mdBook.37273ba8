@@ -107,44 +107,7 @@ pub fn copy_files_except_ext(
         return Ok(());
     }
 
-    for entry in fs::read_dir(from)? {
-        let entry = entry?.path();
-        let metadata = entry
-            .metadata()
-            .with_context(|| format!("Failed to read {entry:?}"))?;
-
-        let entry_file_name = entry.file_name().unwrap();
-        let target_file_path = to.join(entry_file_name);
-
-        // If the entry is a dir and the recursive option is enabled, call itself
-        if metadata.is_dir() && recursive {
-            if entry == to.as_os_str() {
-                continue;
-            }
-
-            if let Some(avoid) = avoid_dir {
-                if entry == *avoid {
-                    continue;
-                }
-            }
-
-            // check if output dir already exists
-            if !target_file_path.exists() {
-                fs::create_dir(&target_file_path)?;
-            }
-
-            copy_files_except_ext(&entry, &target_file_path, true, avoid_dir, ext_blacklist)?;
-        } else if metadata.is_file() {
-            // Check if it is in the blacklist
-            if let Some(ext) = entry.extension() {
-                if ext_blacklist.contains(&ext.to_str().unwrap()) {
-                    continue;
-                }
-            }
-            debug!("Copying {entry:?} to {target_file_path:?}");
-            copy(&entry, &target_file_path)?;
-        }
-    }
+    
     Ok(())
 }
 
