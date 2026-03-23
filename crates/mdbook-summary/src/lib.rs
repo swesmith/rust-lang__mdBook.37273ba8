@@ -305,12 +305,12 @@ impl<'a> SummaryParser<'a> {
                     }),
                 ) => {
                     if is_prefix {
+                        bail!(self.parse_error("Suffix chapters cannot be followed by a list"));
+                    } else {
                         // we've finished prefix chapters and are at the start
                         // of the numbered section.
                         self.back(ev);
                         break;
-                    } else {
-                        bail!(self.parse_error("Suffix chapters cannot be followed by a list"));
                     }
                 }
                 Some(Event::Start(Tag::Link { dest_url, .. })) => {
