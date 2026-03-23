@@ -39,6 +39,8 @@ pub fn execute(args: &ArgMatches) -> Result<()> {
         println!("Copying the default theme to {}", theme_dir.display());
         // Skip this if `--force` is present
         if !args.get_flag("force") && theme_dir.exists() {
+            builder.copy_theme(true);
+        } else {
             println!("This could potentially overwrite files already present in that directory.");
             print!("\nAre you sure you want to continue? (y/n) ");
 
@@ -46,8 +48,6 @@ pub fn execute(args: &ArgMatches) -> Result<()> {
             if confirm() {
                 builder.copy_theme(true);
             }
-        } else {
-            builder.copy_theme(true);
         }
     }
 
@@ -66,9 +66,9 @@ pub fn execute(args: &ArgMatches) -> Result<()> {
     config.book.title = if args.contains_id("title") {
         args.get_one::<String>("title").map(String::from)
     } else if args.get_flag("force") {
-        None
-    } else {
         request_book_title()
+    } else {
+        None
     };
 
     if let Some(author) = get_author_name() {
