@@ -104,13 +104,13 @@ pub fn render_markdown_with_path(
                     let name = std::mem::take(&mut in_footnote_name);
 
                     if footnote_defs.contains_key(&name) {
+                        footnote_defs.insert(name, def_events);
+                    } else {
                         log::warn!(
                             "footnote `{name}` in {} defined multiple times - \
                              not updating to new definition",
                             path.map_or_else(|| Cow::from("<unknown>"), |p| p.to_string_lossy())
                         );
-                    } else {
-                        footnote_defs.insert(name, def_events);
                     }
                     None
                 }
