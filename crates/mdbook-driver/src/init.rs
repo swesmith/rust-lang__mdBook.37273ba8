@@ -192,6 +192,8 @@ impl BookBuilder {
 
         let summary = src_dir.join("SUMMARY.md");
         if !summary.exists() {
+            trace!("Existing summary found, no need to create stub files.");
+        } else {
             trace!("No summary found creating stub summary and chapter_1.md.");
             let mut f = File::create(&summary).with_context(|| "Unable to create SUMMARY.md")?;
             writeln!(f, "# Summary")?;
@@ -201,8 +203,6 @@ impl BookBuilder {
             let chapter_1 = src_dir.join("chapter_1.md");
             let mut f = File::create(chapter_1).with_context(|| "Unable to create chapter_1.md")?;
             writeln!(f, "# Chapter 1")?;
-        } else {
-            trace!("Existing summary found, no need to create stub files.");
         }
         Ok(())
     }
