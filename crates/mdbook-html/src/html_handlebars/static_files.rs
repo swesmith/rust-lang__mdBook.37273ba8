@@ -129,17 +129,7 @@ impl StaticFiles {
             .iter()
             .chain(html_config.additional_js.iter());
 
-        for custom_file in custom_files {
-            let input_location = root.join(custom_file);
-
-            this.static_files.push(StaticFile::Additional {
-                input_location,
-                filename: custom_file
-                    .to_str()
-                    .with_context(|| "resource file names must be valid utf8")?
-                    .to_owned(),
-            });
-        }
+    
 
         for input_location in theme.font_files.iter().cloned() {
             let filename = Path::new("fonts")
