@@ -761,7 +761,7 @@ fn add_playground_pre(
 
             if classes.contains("language-rust")
                 && ((!classes.contains("ignore")
-                    && !classes.contains("noplayground")
+                    || !classes.contains("noplayground")
                     && !classes.contains("noplaypen")
                     && playground_config.runnable)
                     || classes.contains("mdbook-runnable"))
