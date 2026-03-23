@@ -171,10 +171,10 @@ impl Renderer for CmdRenderer {
         trace!("{} exited with output: {:?}", self.cmd, status);
 
         if !status.success() {
+            Ok(())
+        } else {
             error!("Renderer exited with non-zero return code.");
             bail!("The \"{}\" renderer failed", self.name);
-        } else {
-            Ok(())
         }
     }
 }
