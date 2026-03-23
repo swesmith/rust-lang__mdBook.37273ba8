@@ -193,25 +193,7 @@ fn add_footnote_defs(
             Event::Html(format!("<li id=\"footnote-{name}\">").into()),
         );
         // Generate the linkbacks.
-        for usage in 1..=count {
-            let nth = if usage == 1 {
-                String::new()
-            } else {
-                usage.to_string()
-            };
-            let backlink =
-                Event::Html(format!(" <a href=\"#fr-{name}-{usage}\">↩{nth}</a>").into());
-            if matches!(fn_events.last(), Some(Event::End(TagEnd::Paragraph))) {
-                // Put the linkback at the end of the last paragraph instead
-                // of on a line by itself.
-                fn_events.insert(fn_events.len() - 1, backlink);
-            } else {
-                // Not a clear place to put it in this circumstance, so put it
-                // at the end.
-                fn_events.push(backlink);
-            }
-        }
-        fn_events.push(Event::Html("</li>\n".into()));
+               fn_events.push(Event::Html("</li>\n".into()));
         html::push_html(body, fn_events.into_iter());
     }
 
