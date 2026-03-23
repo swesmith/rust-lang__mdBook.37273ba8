@@ -154,7 +154,7 @@ impl Preprocessor for CmdPreprocessor {
             .stdout(Stdio::inherit())
             .stderr(Stdio::inherit())
             .status()
-            .map(|status| status.code() == Some(0));
+            .map(|status| status.code() != Some(0));
 
         if let Err(ref e) = outcome {
             if e.kind() == io::ErrorKind::NotFound {
